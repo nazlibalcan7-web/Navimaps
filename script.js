@@ -26,6 +26,14 @@ let currentStart = places[0];
 let currentDestination = null;
 let zoom = 1;
 
+let takipAktif = false;
+let dinleyicilerEklendi = false;
+let mevcutX = currentStart.x;
+let mevcutY = currentStart.y;
+let yonAcisi = 0;
+const adimYuzde = 1.2;
+let sonAdim = 0;
+
 function toast(message) {
   const el = document.getElementById("toast");
   el.textContent = message;
@@ -60,6 +68,10 @@ function setFloor(floor) {
 function placeMarker(marker, place) {
   marker.style.left = `${place.x}%`;
   marker.style.top = `${place.y}%`;
+  if (marker === youMarker) {
+    mevcutX = place.x;
+    mevcutY = place.y;
+  }
 }
 
 function showSuggestions(query) {
@@ -148,12 +160,65 @@ document.getElementById("changeStart").addEventListener("click", () => {
     toast(`Başlangıç noktası: ${selected.name}`);
   }
 });
-document.getElementById("locateButton").addEventListener("click", () => {
-  toast("Demo sürümünde konum, başlangıç noktası seçilerek belirlenir.");
+
+document.getElementById("locateButton").addEventListener("click", async () => {
   placeMarker(youMarker, currentStart);
+  
+  if (typeof DeviceMotionEvent !== 'undefined' && typeof DeviceMotionEvent.requestPermission === 'function') {
+    try {
+      const izin = await DeviceMotionEvent.requestPermission();
+      if (izin === 'granted') {
+        takipAktif = true;
+        dinleyicileriEkle();
+        toast("Canlı adım takibi aktif! Yürümeye başlayabilirsin.");
+      } else {
+        toast("Adım takibi için sensör izni vermelisin.");
+      }
+    } catch (hata) {
+      toast("Sensör başlatılamadı.");
+    }
+  } else {
+    takipAktif = true;
+    dinleyicileriEkle();
+    toast("Canlı adım takibi aktif! Telefonla yürüyerek test edebilirsin.");
+  }
 });
+
+function dinleyicileriEkle() {
+  if (dinleyicilerEklendi) return;
+  dinleyicilerEklendi = true;
+
+  window.addEventListener('deviceorientation', (e) => {
+    if (!takipAktif || e.alpha === null) return;
+    yonAcisi = (e.alpha * Math.PI) / 180;
+    if (youMarker) {
+      youMarker.style.transform = `translate(-50%, -50%) rotate(${-e.alpha}deg)`;
+    }
+  });
+
+  window.addEventListener('devicemotion', (e) => {
+    if (!takipAktif || !e.accelerationIncludingGravity) return;
+    const ivme = e.accelerationIncludingGravity;
+    const toplam = Math.sqrt(ivme.x ** 2 + ivme.y ** 2 + ivme.z ** 2);
+    const simdi = Date.now();
+
+    if (toplam > 13.5 && (simdi - sonAdim) > 400) {
+      sonAdim = simdi;
+      mevcutX = Math.max(5, Math.min(95, mevcutX + Math.sin(yonAcisi) * adimYuzde));
+      mevcutY = Math.max(5, Math.min(95, mevcutY - Math.cos(yonAcisi) * adimYuzde));
+
+      if (youMarker) {
+        youMarker.style.left = `${mevcutX}%`;
+        youMarker.style.top = `${mevcutY}%`;
+      }
+    }
+  });
+}
+
 document.getElementById("resetMap").addEventListener("click", () => {
   zoom = 1; document.getElementById("mapCanvas").style.transform = "scale(1)";
+  takipAktif = false;
+  placeMarker(youMarker, currentStart);
   clearRoute(); setFloor(0); toast("Harita görünümü sıfırlandı.");
 });
 document.getElementById("zoomIn").addEventListener("click", () => {
@@ -164,61 +229,3 @@ document.getElementById("zoomOut").addEventListener("click", () => {
 });
 document.getElementById("menuButton").addEventListener("click", () => document.getElementById("sidebar").classList.toggle("open"));
 document.addEventListener("click", e => {
-  if (!e.target.closest(".search-panel")) suggestions.classList.add("hidden");
-});
-placeMarker(youMarker, currentStart);
-renderQuickList();let takipAktif = false;
-let mevcutX = 100; // Başlangıç noktası X
-let mevcutY = 200; // Başlangıç noktası Y
-let yonAcisi = 0;
-const adimPiksel = 7; // Harita ölçeğine göre 1 adım uzunluğu
-let sonAdim = 0;
-
-// "Konumum" butonuna tıklandığında sensör izni iste ve takibi başlat
-async function sensorTakibiniBaslat() {
-    if (typeof DeviceMotionEvent !== 'undefined' && typeof DeviceMotionEvent.requestPermission === 'function') {
-        try {
-            const izin = await DeviceMotionEvent.requestPermission();
-            if (izin === 'granted') {
-                takipAktif = true;
-                dinleyicileriEkle();
-            } else {
-                alert("Adım takibi için sensör izni vermelisiniz.");
-            }
-        } catch (hata) {
-            console.error(hata);
-        }
-    } else {
-        // Android ve diğer tarayıcılar için doğrudan başlat
-        takipAktif = true;
-        dinleyicileriEkle();
-    }
-}
-
-function dinleyicileriEkle() {
-    window.addEventListener('deviceorientation', (e) => {
-        if (!takipAktif || e.alpha === null) return;
-        yonAcisi = (e.alpha * Math.PI) / 180;
-        const ikon = document.getElementById('sen-ikonu'); // Kendi ikon ID'nizi yazın
-        if (ikon) ikon.style.transform = `rotate(${-e.alpha}deg)`;
-    });
-
-    window.addEventListener('devicemotion', (e) => {
-        if (!takipAktif || !e.accelerationIncludingGravity) return;
-        const ivme = e.accelerationIncludingGravity;
-        const toplam = Math.sqrt(ivme.x ** 2 + ivme.y ** 2 + ivme.z ** 2);
-        const simdi = Date.now();
-
-        if (toplam > 13.5 && (simdi - sonAdim) > 400) {
-            sonAdim = simdi;
-            mevcutX += Math.sin(yonAcisi) * adimPiksel;
-            mevcutY -= Math.cos(yonAcisi) * adimPiksel;
-
-            const ikon = document.getElementById('sen-ikonu');
-            if (ikon) {
-                ikon.style.left = `${mevcutX}px`;
-                ikon.style.top = `${mevcutY}px`;
-            }
-        }
-    });
-}
