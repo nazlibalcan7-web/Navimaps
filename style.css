@@ -114,3 +114,11 @@ button { cursor: pointer; }
   overflow: hidden;
   background: #e9edf2;
 }
+.custom-hotspot {
+  width: 35px;
+  height: 35px;
+  background: #ffffff;
+  border: 3px solid #333333;
+  border-radius: 50%;
+  cursor: pointer;
+}
