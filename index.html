@@ -154,17 +154,36 @@ const viewer = pannellum.viewer("panorama", {
     sceneFadeDuration: 1000
   },
   scenes: {
-    okulDisi: {
-      title: "Okulun Dışı",
-      type: "equirectangular",
-      panorama: "IMG_1222.jpeg"
-    },
-    giris: {
-      title: "Okul Girişi",
-      type: "equirectangular",
-      panorama: "IMG_1223.jpeg"
-    }
+  okulDisi: {
+    title: "Okulun Dışı",
+    type: "equirectangular",
+    panorama: "IMG_1222.jpeg",
+    hotSpots: [
+      {
+        pitch: 0,
+        yaw: 180,
+        type: "scene",
+        text: "Okul girişine ilerle",
+        sceneId: "giris"
+      }
+    ]
+  },
+
+  giris: {
+    title: "Okul Girişi",
+    type: "equirectangular",
+    panorama: "IMG_1223.jpeg",
+    hotSpots: [
+      {
+        pitch: 0,
+        yaw: 180,
+        type: "scene",
+        text: "Okul dışına dön",
+        sceneId: "okulDisi"
+      }
+    ]
   }
+}
 });
 </script>
 </body>
