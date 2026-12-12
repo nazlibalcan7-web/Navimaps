@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pannellum@2.5.7/build/pannellum.css">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#ffffff">
@@ -146,5 +147,27 @@
 </section>
   <div class="toast" id="toast" role="status"></div>
   <script src="script.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/pannellum@2.5.7/build/pannellum.js"></script>
+
+<script>
+const viewer = pannellum.viewer("panorama", {
+  default: {
+    firstScene: "okulDisi",
+    sceneFadeDuration: 1000
+  },
+  scenes: {
+    okulDisi: {
+      title: "Okulun Dışı",
+      type: "equirectangular",
+      panorama: "IMG_1222.JPEG"
+    },
+    giris: {
+      title: "Okul Girişi",
+      type: "equirectangular",
+      panorama: "IMG_1223.JPEG"
+    }
+  }
+});
+</script>
 </body>
 </html>
