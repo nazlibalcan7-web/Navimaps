@@ -87,52 +87,64 @@
       </div>
     </aside>
 
-    <section class="map-area">
-      <div class="map-toolbar">
-        <div class="map-title">
-          <span class="map-pin-icon">⌖</span>
-          <div><strong>Okul Haritası</strong><small>Örnek yerleşim planı</small></div>
-        </div>
-        <div class="map-actions">
-          <button class="map-action" id="locateButton" title="Konumumu göster">◎ <span>Konumum</span></button>
-          <button class="map-action" id="resetMap" title="Haritayı sıfırla">↺ <span>Sıfırla</span></button>
-        </div>
+ <section class="map-area">
+  <div class="map-toolbar">
+    <div class="map-title">
+      <span class="map-pin-icon">✦</span>
+      <div>
+        <strong>Okul Haritası</strong>
+        <small>Gerçek okul yerleşim planı</small>
+      </div>
+    </div>
+    <div class="map-actions">
+      <button class="map-action" id="locateButton" title="Konumumu göster">
+        <span>Konum</span>
+      </button>
+      <button class="map-action" id="resetMap" title="Haritayı sıfırla">
+        <span>Sıfırla</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="map-viewport" id="mapViewport">
+    <div class="map-canvas" id="mapCanvas">
+      <div class="map-building">
+        <img
+          id="floorPlanImage"
+          src="genel-kat-plani.png"
+          alt="Okul kat planı"
+          style="width:100%; height:auto; display:block;"
+        />
       </div>
 
-      <div class="map-viewport" id="mapViewport">
-        <div class="map-canvas" id="mapCanvas">
-          <div class="map-grid"></div>
-          <div class="map-watermark">NAVIMAP <span>•</span> SCHOOL</div>
-          <div class="map-building">
-            <div class="building-label">OKUL BİNASI</div>
-            <div class="room room-wide" data-room="entrance">ANA GİRİŞ</div>
-            <div class="room" data-room="hall">ANA KORİDOR</div>
-            <div class="room" data-room="canteen">KANTİN</div>
-            <div class="room" data-room="library">KÜTÜPHANE</div>
-            <div class="room" data-room="gym">SPOR SALONU</div>
-            <div class="room" data-room="lab">FEN LABORATUVARI</div>
-            <div class="room" data-room="class9a">9-A SINIFI</div>
-            <div class="room" data-room="class9b">9-B SINIFI</div>
-            <div class="room" data-room="staff">ÖĞRETMENLER ODASI</div>
-            <div class="room" data-room="stairs">MERDİVEN</div>
-          </div>
-          <svg class="route-layer" id="routeLayer" viewBox="0 0 1000 700" preserveAspectRatio="none" aria-hidden="true">
-            <path id="routeShadow" class="route-shadow" d=""></path>
-            <path id="routePath" class="route-path" d=""></path>
-          </svg>
-          <div class="map-marker you-marker" id="youMarker"><span></span><small>Sen</small></div>
-          <div class="map-marker destination-marker hidden" id="destinationMarker"><span>●</span><small id="destinationMarkerLabel">Hedef</small></div>
-        </div>
-        <div class="map-zoom">
-          <button id="zoomIn" aria-label="Yakınlaştır">+</button>
-          <button id="zoomOut" aria-label="Uzaklaştır">−</button>
-        </div>
-        <div class="map-legend"><span><i class="legend-blue"></i> Başlangıç</span><span><i class="legend-red"></i> Hedef</span></div>
+      <svg class="route-layer" id="routeLayer"
+        viewBox="0 0 1000 700" preserveAspectRatio="none">
+        <path id="routeShadow" class="route-shadow" d=""></path>
+        <path id="routePath" class="route-path" d=""></path>
+      </svg>
+
+      <div class="map-marker you-marker" id="youMarker">
+        <span></span><small>Sen</small>
       </div>
-      <div class="map-disclaimer">
-        <span>ⓘ</span> Bu ekran örnek yerleşim planıdır. Gerçek okul haritası eklendiğinde oda konumları ve rotalar haritaya göre düzenlenir.
+      <div class="map-marker destination-marker hidden" id="destinationMarker">
+        <span></span><small>Hedef</small>
       </div>
-    </section>
+    </div>
+
+    <div class="map-zoom">
+      <button id="zoomIn" aria-label="Yakınlaştır">+</button>
+      <button id="zoomOut" aria-label="Uzaklaştır">−</button>
+    </div>
+
+    <div class="map-legend">
+      <span>Okul kat planı</span>
+    </div>
+  </div>
+
+  <div class="map-disclaimer">
+    Gerçek okul kat planı gösterilmektedir.
+  </div>
+</section>
   </main>
 <section class="panorama-section">
 
