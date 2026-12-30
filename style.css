@@ -122,3 +122,23 @@ button { cursor: pointer; }
   border-radius: 50%;
   cursor: pointer;
 }
+.map-building {
+  position: absolute;
+  width: 90%;
+  height: 90%;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  background: white;
+  border: none;
+  padding: 0;
+  display: block;
+  overflow: auto;
+}
+
+#floorPlanImage {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
