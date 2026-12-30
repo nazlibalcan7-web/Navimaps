@@ -1,18 +1,4 @@
-const places = [
-  { id:"entrance", name:"Ana giriş", floor:0, icon:"⌂", category:"Giriş", x:50, y:24 },
-  { id:"canteen", name:"Kantin", floor:0, icon:"☕", category:"Sosyal alan", x:24, y:62 },
-  { id:"library", name:"Kütüphane", floor:0, icon:"▤", category:"Çalışma alanı", x:50, y:62 },
-  { id:"gym", name:"Spor salonu", floor:0, icon:"⚽", category:"Spor", x:76, y:62 },
-  { id:"lab", name:"Fen laboratuvarı", floor:1, icon:"⚗", category:"Derslik", x:24, y:72 },
-  { id:"class9a", name:"9-A sınıfı", floor:1, icon:"▣", category:"Sınıf", x:50, y:72 },
-  { id:"class9b", name:"9-B sınıfı", floor:1, icon:"▣", category:"Sınıf", x:76, y:72 },
-  { id:"staff", name:"Öğretmenler odası", floor:1, icon:"♙", category:"Personel", x:24, y:43 },
-  { id:"stairs", name:"Merdiven", floor:0, icon:"⇧", category:"Geçiş", x:76, y:43 },
-  { id:"computer", name:"Bilgisayar sınıfı", floor:2, icon:"▤", category:"Derslik", x:50, y:72 },
-  { id:"music", name:"Müzik sınıfı", floor:2, icon:"♫", category:"Derslik", x:24, y:72 },
-  { id:"principal", name:"Müdür odası", floor:2, icon:"♙", category:"Yönetim", x:76, y:43 }
-];
-
+const places = [];
 const input = document.getElementById("destinationInput");
 const suggestions = document.getElementById("suggestions");
 const quickList = document.getElementById("quickList");
